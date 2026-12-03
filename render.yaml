@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: voice-undo-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: ENABLE_REHEARSAL
+        value: "0"
+      - key: DAILY_PHONE_CAP
+        value: "12"
+      - key: DEMO_VIEWER_KEY
+        generateValue: true
