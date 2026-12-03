@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Voice Undo · Demo Console</title><link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script></head>
+<body><main>
+<header><p class="eyebrow"><span class="mark">↶</span> VOICE UNDO / DEMO CONSOLE</p><h1>Wait.<br><em>Keep the rest.</em></h1><p class="intro">A voice agent that lets you change your mind before it changes your order.</p></header>
+<nav aria-label="Demo mode"><button id="tab-local" class="active" aria-pressed="true">Rehearse in browser</button><button id="tab-phone" aria-pressed="false">Watch a phone call</button></nav>
+<section class="grid">
+  <article class="panel" id="local"><p class="eyebrow">01 / SIMULATED CALL</p><h2>Try the interruption</h2><p>This rehearsal simulates Twilio’s turn events. It does not place a phone call.</p>
+  <label for="fault">Order API scenario</label><select id="fault"><option value="none">Normal</option><option value="after">Response lost after write</option><option value="before">Timeout before write</option><option value="unverifiable">Status unavailable after write</option></select>
+  <div class="actions"><button id="start">Start rehearsal</button><button id="run" disabled>Run example</button><button id="interrupt" disabled>Interrupt agent</button></div>
+  <form id="turn-form"><label for="turn">Your turn</label><div class="row"><input id="turn" maxlength="500" placeholder="Just the green shirt" disabled required><button id="submit" disabled>Send</button></div></form>
+  <p id="connection" class="quiet" role="status">Start a rehearsal to send a turn.</p>
+  <ol id="conversation" class="conversation" aria-live="polite"></ol></article>
+  <article class="panel" id="phone" hidden><p class="eyebrow">01 / LIVE PHONE</p><h2>Watch the order change</h2><p>Call the configured Twilio number, then load the latest call. The dashboard shows only the example order and event labels.</p>
+  <form id="viewer"><label for="viewer-key">Demo viewer key</label><input id="viewer-key" type="password" autocomplete="off" required><button>Load calls</button></form>
+  <label for="sessions">Call to follow</label><select id="sessions"><option value="">No call selected</option></select>
+  <p class="quiet" id="phone-state" role="status"></p></article>
+  <article class="panel" id="proof"><p class="eyebrow">02 / ORDER PROOF</p><h2>One item. Not the whole order.</h2><p id="order-note">Start a rehearsal or select a call.</p>
+  <ul id="order" class="order"></ul>
+  <h3>What happened</h3><ol id="events" class="events"></ol></article>
+</section><footer><span>VOICE UNDO</span><span>Sandbox orders only · No audio recordings</span></footer>
+</main></body></html>

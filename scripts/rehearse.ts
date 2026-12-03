@@ -1,0 +1,15 @@
+import { DemoStore } from '../src/store.ts';
+import type { Fault } from '../src/store.ts';
+import { Call } from '../src/call.ts';
+import { classifier } from '../src/intent.ts';
+const fault=(process.argv[2] ?? 'none') as Fault;
+if(!['none','after','before','unverifiable'].includes(fault))throw new Error('Choose none, after, before, or unverifiable');
+const store=new DemoStore();
+const call=new Call({sid:'cli-simulation',channel:'rehearsal',store,classify:classifier(undefined,undefined),fault,out:m=>console.log('AGENT: '+m.token)});
+const say=async(voicePrompt:string)=>{console.log('CALLER: '+voicePrompt);await call.event({type:'prompt',last:true,voicePrompt});};
+await say('Cancel the whole order');
+console.log('[interrupt]');await call.event({type:'interrupt'});
+await say('Wait, just the green shirt');
+await say('Medium');
+await say('Confirm green medium');
+console.table(store.order(call.sid));call.close();store.close();
