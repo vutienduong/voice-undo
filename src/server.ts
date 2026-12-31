@@ -91,7 +91,7 @@ export function createApp(env: Env = process.env, providedStore?: DemoStore) {
       if (!authorized(req,[phoneUrl],params) || params.AccountSid!==account) return json(res,403,{error:'Invalid Twilio request'});
       const count=Number(store.db.prepare("SELECT COUNT(*) AS n FROM sessions WHERE channel='phone' AND created >= ?").get(Date.now()-86_400_000)?.n ?? 0);
       if (activePhone.size>=3 || count>=cap || usedPhoneSlots()>=cap) return acceptVoice(invalidCall,res);
-      return acceptVoice(`<Response><Connect><ConversationRelay url="${relayUrl}" language="en-US" interruptible="speech" turnDetection="true" /></Connect><Hangup/></Response>`,res);
+      return acceptVoice(`<Response><Connect><ConversationRelay url="${relayUrl}" language="en-US" ttsProvider="ElevenLabs" interruptible="speech" turnDetection="true" /></Connect><Hangup/></Response>`,res);
     }
     return json(res,404,{error:'Not found'});
   })().catch(()=>{if(!res.headersSent)json(res,400,{error:'Request could not be processed'});else res.end();});});
