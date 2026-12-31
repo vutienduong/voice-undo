@@ -56,6 +56,8 @@ Local tests exercise the HTTP entry point, signed webhook/upgrade and received/s
 
 For the recording: start with “Cancel the whole order… wait, just the green shirt,” let the agent clarify which size, then confirm. Show the order + receipt trace. Repeat five times on the phone before capturing the under-three-minute video. For submission see [Devpost requirements](https://twilio.devpost.com/), [Twilio Conversation Relay messages](https://www.twilio.com/docs/voice/conversationrelay/websocket-messages) and [Twilio trial restrictions](https://www.twilio.com/docs/usage/trials/try-out-voice).
 
-## GitHub handoff
+## Demo and open source
 
-No remote repository was created. The folder includes the MIT license, dependency lock and a verification workflow, ready to commit after the GitHub repository is created. Keep `.env`, `data/` and `node_modules/` out of Git.
+[Watch the browser rehearsal (1:09)](https://youtu.be/vQ3G5ibsEoE), with simulated ConversationRelay events, ElevenLabs narration, and English captions. The app's order and receipt are verified locally. Live Twilio calls and judge dial-in are pending account activation, not demonstrated by this video.
+
+This repository is distributed under the [MIT License](LICENSE) and contains a dependency lock and verification workflow. Keep `.env`, `data/` and `node_modules/` out of Git.
