@@ -10,7 +10,7 @@ Free hosting goes idle and its SQLite filesystem is ephemeral. That is fine for 
 
 In the host's Environment settings, save these together: `PUBLIC_BASE_URL` (the exact bare HTTPS origin), `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN`. Set `OPENAI_API_KEY` plus `OPENAI_MODEL` together if testing the real classifier. Use the host's secret fields, not Git, chat, or URLs. Redeploy and check `/health`: expect `telephonyConfigured: true`, `rehearsal: false` and `aiConfigured: true` when the classifier is enabled. The flags only mean the settings are present, not that the vendors accepted them.
 
-In Twilio, complete Conversation Relay onboarding and use a dedicated **test number**, not an existing production line. Set the incoming Voice webhook to **POST** to `<origin>/voice`. The TwiML connects to `wss://<same-host>/relay`; no separate Twilio WebSocket setup is needed. Use a caller allowed by the test account. A trial does not open the line to unverified judges.
+In Twilio, complete Conversation Relay onboarding and use a dedicated **test number**, not an existing production line. Set the incoming Voice webhook to **POST** to `<origin>/voice`. The TwiML connects to `wss://<same-host>/relay`; no separate Twilio WebSocket setup is needed. TwiML explicitly selects ElevenLabs for text-to-speech using the Twilio default en-US voice. This setting uses Twilio ConversationRelay, not a direct ElevenLabs key; the live voice still requires a real test call. Use a caller allowed by the test account. A trial does not open the line to unverified judges.
 
 ## 3. Run the live acceptance
 
