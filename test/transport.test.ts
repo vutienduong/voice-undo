@@ -48,7 +48,7 @@ test('signed Twilio webhook and upgrade accept only the expected account and val
   assert.equal((await fetch(endpoint,{method:'POST',headers,body})).status,403);
   const valid=twilio.getExpectedTwilioSignature(token,origin+'/voice',params);
   const r=await fetch(endpoint,{method:'POST',headers:{...headers,'x-twilio-signature':valid},body});
-  assert.equal(r.status,200);assert.match(await r.text(),/<ConversationRelay url="wss:\/\/voice.example\/relay"/);
+  assert.equal(r.status,200);const twiml=await r.text();assert.match(twiml,/ttsProvider="ElevenLabs"/);assert.match(twiml,/<ConversationRelay url="wss:\/\/voice.example\/relay"/);
   const bad=new WebSocket(base.replace(/^http/,'ws')+'/relay');
   const [err]=await once(bad,'error');assert.match(err.message,/403/);
   const expected=twilio.getExpectedTwilioSignature(token,'wss://voice.example/relay',{});
